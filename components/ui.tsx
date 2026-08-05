@@ -1,0 +1,6 @@
+import Link from 'next/link';import type { ReactNode } from 'react';
+export function Container({children,className=''}:{children:ReactNode;className?:string}){return <div className={`mx-auto max-w-7xl px-5 sm:px-8 ${className}`}>{children}</div>}
+export function Label({children}:{children:ReactNode}){return <div className="font-mono text-xs uppercase tracking-[.18em] text-muted">{children}</div>}
+export function Button({href,children,variant='primary'}:{href:string;children:ReactNode;variant?:'primary'|'secondary'}){return <Link className={`inline-flex min-h-11 items-center border px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 ${variant==='primary'?'border-text bg-text text-bg':'border-border bg-transparent text-text'}`} href={href}>{children}</Link>}
+export function Tag({children}:{children:ReactNode}){return <span className="font-mono text-[11px] uppercase tracking-wider text-muted">{children}</span>}
+export function Section({kicker,title,children}:{kicker?:string;title:string;children?:ReactNode}){return <section className="border-t border-border py-16 sm:py-24"><Container>{kicker&&<Label>{kicker}</Label>}<h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h2>{children}</Container></section>}

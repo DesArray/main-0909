@@ -1,0 +1,3 @@
+import Link from 'next/link';import type {ArticleMeta} from '@/lib/types';import {Tag} from './ui';
+export function ArticleCard({a}:{a:ArticleMeta}){return <article className="border-t border-border py-6"><Tag>{a.category}</Tag><h3 className="mt-3 text-2xl font-semibold"><Link href={`/articles/${a.slug}`}>{a.title}</Link></h3><p className="mt-3 text-muted">{a.description}</p><p className="mt-5 font-mono text-xs text-muted">{a.publishedAt} · {a.readingTime}</p></article>}
+export function ArticleGrid({articles}:{articles:ArticleMeta[]}){return <div className="grid gap-x-10 md:grid-cols-2">{articles.map(a=><ArticleCard key={a.slug} a={a}/>)}</div>}
