@@ -1,0 +1,1 @@
+import Link from 'next/link';import {Container} from '@/components/ui';export default function NotFound(){return <section className="py-24"><Container><h1 className="text-5xl font-semibold">404</h1><p className="mt-4 text-muted">Страница не найдена.</p><Link className="mt-8 inline-block underline" href="/">Back home</Link></Container></section>}
